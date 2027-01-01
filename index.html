@@ -7,123 +7,150 @@
     <meta name="description" content="Hadeco — Mornings feeding chickens, nights drawing letters. Fonts for Etsy &amp; Creative Market. Building Hadeco Fontype." />
     <link rel="icon" href="data:," />
     <title>Hadeco — Links</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
     <style>
       button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2rem; }
       body { padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)); }
     </style>
     <style>
       :root {
-        --cream: #f7f0e1;
-        --cream-deep: #efe3cb;
-        --paper: #fffaf0;
-        --brown: #3d2417;
-        --brown-2: #5a3822;
-        --brown-soft: #8a6a52;
-        --tan: #d9c3a3;
-        --line: #e2d2b6;
-        --accent: #b06a2c;
-        --muted: #9b8468;
+        --blue: #0a3fd1;
+        --blue-deep: #06309f;
+        --blue-bright: #1e6bff;
+        --cyan: #38b6ff;
+        --ink: #14213d;
+        --slate: #54627e;
+        --slate-soft: #7c8aa5;
+        --yellow: #ffb800;
+        --glass: rgba(255, 255, 255, .72);
+        --glass-line: rgba(147, 187, 255, .55);
       }
       * { box-sizing: border-box; }
       html, body { margin: 0; padding: 0; }
       body {
-        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-        color: var(--brown);
+        font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        color: var(--ink);
         background:
-          radial-gradient(ellipse 90% 55% at 50% -8%, #fdf8ec 0%, transparent 60%),
-          radial-gradient(rgba(90, 56, 34, .055) 1px, transparent 1.4px),
-          linear-gradient(180deg, var(--cream) 0%, var(--cream-deep) 100%);
-        background-size: auto, 22px 22px, auto;
+          radial-gradient(ellipse 75% 46% at 108% -6%, rgba(30, 107, 255, .34) 0%, rgba(56, 182, 255, .14) 42%, transparent 70%),
+          radial-gradient(ellipse 70% 42% at -14% 106%, rgba(30, 107, 255, .26) 0%, rgba(56, 182, 255, .10) 45%, transparent 72%),
+          radial-gradient(ellipse 55% 34% at -8% 12%, rgba(255, 214, 178, .38) 0%, transparent 68%),
+          radial-gradient(ellipse 50% 30% at 50% 38%, rgba(255, 255, 255, .9) 0%, transparent 75%),
+          linear-gradient(168deg, #ffffff 0%, #f4f8ff 52%, #eaf2ff 100%);
         min-height: 100svh;
         -webkit-font-smoothing: antialiased;
+        overflow-x: hidden;
       }
-      .glyphs {
-        position: fixed; inset: 0; overflow: hidden; pointer-events: none;
-        font-family: "Iowan Old Style", Palatino, "Palatino Linotype", Georgia, serif;
-        color: var(--brown);
+
+      /* soft glowing arcs, like light catching the edge of glass */
+      .backdrop { position: fixed; inset: 0; overflow: hidden; pointer-events: none; }
+      .arc {
+        position: absolute; border-radius: 50%;
+        border: 1.5px solid rgba(120, 190, 255, .65);
+        box-shadow: 0 0 26px rgba(56, 182, 255, .35), inset 0 0 26px rgba(56, 182, 255, .22);
       }
-      .glyphs span { position: absolute; line-height: 1; opacity: .07; font-style: italic; }
-      .g1 { font-size: 340px; top: -90px; left: -70px; transform: rotate(-10deg); }
-      .g2 { font-size: 260px; top: 34%; right: -80px; transform: rotate(9deg); }
-      .g3 { font-size: 200px; bottom: -70px; left: 4%; transform: rotate(-6deg); }
-      .g4 { font-size: 130px; top: 8%; right: 6%; transform: rotate(12deg); opacity: .05; }
+      .arc-tr { width: 560px; height: 560px; top: -430px; right: -300px; }
+      .arc-bl { width: 520px; height: 520px; bottom: -410px; left: -300px; }
 
       main {
         position: relative;
         max-width: 540px;
         margin: 0 auto;
-        padding: clamp(40px, 9vh, 76px) 22px 44px;
+        padding: clamp(42px, 9vh, 78px) 22px 46px;
         display: flex; flex-direction: column; align-items: center;
       }
 
       /* ---------- header ---------- */
       .mark {
-        width: 84px; height: 84px;
+        width: 92px; height: 92px;
+        border-radius: 50%;
         display: grid; place-items: center;
-        margin-bottom: 20px;
+        background: radial-gradient(circle at 32% 26%, #3d84ff 0%, var(--blue-bright) 38%, var(--blue) 72%, var(--blue-deep) 100%);
+        box-shadow:
+          inset 0 2px 3px rgba(255, 255, 255, .55),
+          inset 0 -10px 18px rgba(3, 32, 110, .45),
+          0 18px 34px -14px rgba(10, 63, 209, .65);
+        margin-bottom: 24px;
         animation: rise .7s ease both;
       }
-      .mark svg { width: 100%; height: 100%; overflow: visible; }
-      h1 {
+      .mark .h {
         font-family: "Iowan Old Style", Palatino, "Palatino Linotype", Georgia, serif;
-        font-size: clamp(46px, 13vw, 62px);
-        font-weight: 700;
-        letter-spacing: -.015em;
+        font-style: italic; font-weight: 700;
+        font-size: 56px; line-height: 1; color: #fff;
+        transform: translateY(-3px);
+      }
+      .mark .h i {
+        font-style: normal; color: var(--yellow);
+        font-family: "Plus Jakarta Sans", sans-serif;
+        font-size: 34px; margin-left: 1px;
+      }
+      h1 {
+        font-size: clamp(48px, 13.5vw, 64px);
+        font-weight: 800;
+        letter-spacing: -.03em;
         margin: 0;
-        line-height: 1;
+        line-height: 1.02;
+        color: var(--blue);
         animation: rise .7s .06s ease both;
       }
-      h1 .dot { color: var(--accent); }
+      h1 .dot { color: var(--yellow); }
       .tagline {
-        margin: 16px 0 0;
+        margin: 18px 0 0;
         text-align: center;
-        font-family: "Iowan Old Style", Palatino, Georgia, serif;
-        font-style: italic;
-        font-size: clamp(17px, 4.6vw, 20px);
-        line-height: 1.45;
-        color: var(--brown-2);
-        max-width: 340px;
+        font-size: clamp(17px, 4.8vw, 20.5px);
+        font-weight: 500;
+        line-height: 1.5;
+        color: var(--slate);
+        max-width: 360px;
         animation: rise .7s .12s ease both;
       }
-      .squiggle { margin-top: 14px; animation: rise .7s .18s ease both; }
+      .squiggle { margin-top: 18px; animation: rise .7s .18s ease both; }
       .specimen {
-        margin-top: 18px;
-        font-family: "Iowan Old Style", Palatino, Georgia, serif;
-        font-size: 15px;
-        letter-spacing: .32em;
-        color: var(--brown-soft);
-        text-indent: .32em;
+        margin-top: 16px;
+        font-size: 15.5px;
+        font-weight: 600;
+        letter-spacing: .34em;
+        text-indent: .34em;
+        color: var(--slate-soft);
         animation: rise .7s .22s ease both;
       }
-      .specimen i { font-style: italic; }
 
       /* ---------- links ---------- */
       nav {
         width: 100%;
-        margin-top: 38px;
-        display: flex; flex-direction: column; gap: 14px;
+        margin-top: 40px;
+        display: flex; flex-direction: column; gap: 16px;
       }
       .link {
         display: flex; align-items: center; gap: 16px;
         width: 100%;
-        min-height: 76px;
-        padding: 16px 20px;
-        border-radius: 20px;
+        min-height: 86px;
+        padding: 18px 20px;
+        border-radius: 26px;
         text-decoration: none;
-        color: var(--brown);
-        background: var(--paper);
-        border: 1.5px solid var(--line);
-        box-shadow: 0 2px 0 rgba(90, 56, 34, .06), 0 10px 24px -18px rgba(61, 36, 23, .45);
+        color: var(--ink);
+        background: linear-gradient(155deg, rgba(255, 255, 255, .88) 0%, var(--glass) 55%, rgba(214, 233, 255, .58) 100%);
+        -webkit-backdrop-filter: blur(14px) saturate(1.4);
+        backdrop-filter: blur(14px) saturate(1.4);
+        border: 1px solid var(--glass-line);
+        box-shadow:
+          inset 0 1px 0 rgba(255, 255, 255, .95),
+          inset 0 -1px 0 rgba(147, 187, 255, .35),
+          0 16px 34px -20px rgba(10, 63, 209, .38);
         transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
         animation: rise .7s ease both;
       }
       a.link:hover, a.link:focus-visible {
         transform: translateY(-2px);
-        border-color: var(--tan);
-        box-shadow: 0 3px 0 rgba(90, 56, 34, .07), 0 18px 30px -18px rgba(61, 36, 23, .5);
+        border-color: rgba(96, 160, 255, .8);
+        box-shadow:
+          inset 0 1px 0 rgba(255, 255, 255, .95),
+          inset 0 -1px 0 rgba(147, 187, 255, .4),
+          0 22px 40px -20px rgba(10, 63, 209, .48);
       }
       a.link:active { transform: translateY(0) scale(.995); }
-      a.link:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+      a.link:focus-visible { outline: 3px solid var(--blue-bright); outline-offset: 3px; }
       nav > :nth-child(1) { animation-delay: .26s; }
       nav > :nth-child(2) { animation-delay: .33s; }
       nav > :nth-child(3) { animation-delay: .40s; }
@@ -132,99 +159,133 @@
 
       .icon {
         flex: 0 0 auto;
-        width: 46px; height: 46px;
+        width: 54px; height: 54px;
         border-radius: 50%;
         display: grid; place-items: center;
-        background: var(--cream);
-        border: 1.5px solid var(--line);
-        color: var(--brown-2);
+        background: #fff;
+        border: 1px solid rgba(147, 187, 255, .45);
+        box-shadow: 0 8px 18px -10px rgba(10, 63, 209, .45), inset 0 1px 0 #fff;
+        color: var(--blue);
       }
-      .icon svg { width: 22px; height: 22px; }
+      .icon svg { width: 26px; height: 26px; }
       .icon .glyph-letter {
         font-family: "Iowan Old Style", Palatino, Georgia, serif;
-        font-style: italic; font-weight: 700; font-size: 24px; line-height: 1;
+        font-style: italic; font-weight: 700; font-size: 27px; line-height: 1;
       }
-      .text { flex: 1 1 auto; min-width: 0; text-align: left; }
+      .icon.solid-blue {
+        background: radial-gradient(circle at 32% 26%, #3d84ff 0%, var(--blue-bright) 45%, var(--blue) 100%);
+        border-color: transparent;
+        color: #fff;
+      }
+      .icon.ig { background: transparent; border: none; box-shadow: 0 10px 20px -10px rgba(214, 41, 118, .55); }
+      .icon.ig svg { width: 54px; height: 54px; }
+
+      .text {
+        flex: 1 1 auto; min-width: 0; text-align: left;
+        border-left: 1px solid rgba(147, 187, 255, .5);
+        padding-left: 16px;
+      }
       .title {
         display: block;
-        font-size: 17.5px; font-weight: 700; letter-spacing: -.01em; line-height: 1.25;
+        font-size: 18px; font-weight: 700; letter-spacing: -.015em; line-height: 1.28;
       }
       .sub {
         display: block; margin-top: 3px;
-        font-size: 14px; line-height: 1.4; color: var(--brown-soft);
+        font-size: 14.5px; font-weight: 500; line-height: 1.4; color: var(--slate);
         overflow-wrap: anywhere;
       }
-      .arrow { flex: 0 0 auto; color: var(--brown-soft); transition: transform .18s ease; }
+      .arrow {
+        flex: 0 0 auto;
+        width: 44px; height: 44px;
+        border-radius: 50%;
+        display: grid; place-items: center;
+        background: rgba(219, 235, 255, .85);
+        border: 1px solid rgba(147, 187, 255, .5);
+        color: var(--blue);
+        transition: transform .18s ease, background .18s ease;
+      }
       .arrow svg { width: 20px; height: 20px; display: block; }
-      a.link:hover .arrow { transform: translateX(3px); }
+      a.link:hover .arrow { transform: translateX(3px); background: #d3e7ff; }
 
-      /* primary */
+      /* primary — the blue one, glow kept soft */
       .link.primary {
-        background: linear-gradient(160deg, #4c2d1b 0%, var(--brown) 55%, #2e1a0f 100%);
-        border-color: #2e1a0f;
-        color: #fdf6e7;
-        min-height: 88px;
-        box-shadow: 0 3px 0 rgba(46, 26, 15, .35), 0 22px 36px -20px rgba(61, 36, 23, .75);
+        background: linear-gradient(158deg, #2f7bff 0%, var(--blue-bright) 30%, var(--blue) 68%, var(--blue-deep) 100%);
+        border-color: rgba(140, 200, 255, .75);
+        color: #fff;
+        min-height: 96px;
+        box-shadow:
+          inset 0 1.5px 0 rgba(255, 255, 255, .65),
+          inset 0 -14px 24px rgba(3, 32, 110, .35),
+          0 24px 44px -18px rgba(10, 63, 209, .62),
+          0 0 30px -6px rgba(56, 182, 255, .45);
+      }
+      a.link.primary:hover, a.link.primary:focus-visible {
+        border-color: rgba(170, 220, 255, .95);
+        box-shadow:
+          inset 0 1.5px 0 rgba(255, 255, 255, .7),
+          inset 0 -14px 24px rgba(3, 32, 110, .35),
+          0 28px 50px -18px rgba(10, 63, 209, .7),
+          0 0 38px -6px rgba(56, 182, 255, .55);
       }
       .link.primary .icon {
-        background: rgba(253, 246, 231, .1);
-        border-color: rgba(253, 246, 231, .28);
-        color: #f3ddba;
+        background: rgba(255, 255, 255, .14);
+        border: 1.5px solid rgba(255, 255, 255, .55);
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, .5);
+        color: #fff;
       }
-      .link.primary .sub { color: #dcc3a2; }
-      .link.primary .arrow { color: #f3ddba; }
-      .link.primary .title { font-size: 19px; }
+      .link.primary .text { border-left-color: rgba(255, 255, 255, .4); }
+      .link.primary .sub { color: #cfe4ff; }
+      .link.primary .title { font-size: 20px; font-weight: 800; }
+      .link.primary .arrow {
+        background: rgba(255, 255, 255, .2);
+        border-color: rgba(255, 255, 255, .45);
+        color: #fff;
+      }
+      a.link.primary:hover .arrow { background: rgba(255, 255, 255, .32); }
 
       /* coming soon */
-      .link.soon {
-        background: rgba(255, 250, 240, .55);
-        border-style: dashed;
-        border-color: var(--tan);
-        box-shadow: none;
-        color: var(--muted);
-        cursor: default;
-      }
-      .link.soon .icon { background: transparent; color: var(--muted); }
-      .link.soon .sub { color: var(--muted); }
+      .link.soon { cursor: default; }
       .pill {
         flex: 0 0 auto;
-        font-size: 11.5px; font-weight: 700;
-        letter-spacing: .08em; text-transform: uppercase;
-        color: var(--brown-2);
-        background: var(--cream-deep);
-        border: 1px solid var(--tan);
+        font-size: 11px; font-weight: 800;
+        letter-spacing: .07em; text-transform: uppercase;
+        color: var(--blue);
+        background: rgba(219, 235, 255, .9);
+        border: 1px solid rgba(147, 187, 255, .6);
         border-radius: 999px;
-        padding: 6px 11px;
+        padding: 8px 13px;
         white-space: nowrap;
+        box-shadow: inset 0 1px 0 #fff;
       }
 
       /* ---------- footer ---------- */
       footer {
-        margin-top: 44px;
+        margin-top: 48px;
         text-align: center;
         animation: rise .7s .62s ease both;
       }
       .foot-rule {
-        display: flex; align-items: center; gap: 12px;
-        justify-content: center; margin-bottom: 16px;
-        color: var(--tan);
+        display: flex; align-items: center; gap: 14px;
+        justify-content: center; margin-bottom: 18px;
       }
       .foot-rule::before, .foot-rule::after {
-        content: ""; height: 1.5px; width: 54px;
-        background: repeating-linear-gradient(90deg, var(--tan) 0 5px, transparent 5px 10px);
+        content: ""; height: 1.5px; width: 62px;
+        background: linear-gradient(90deg, transparent, rgba(124, 138, 165, .65), transparent);
       }
       .foot-rule span {
         font-family: "Iowan Old Style", Palatino, Georgia, serif;
-        font-style: italic; font-size: 17px; color: var(--brown-soft);
+        font-style: italic; font-weight: 700; font-size: 20px; color: var(--blue);
       }
       footer p {
         margin: 0;
-        font-size: 13.5px; line-height: 1.65; color: var(--brown-soft);
+        font-size: 15px; font-weight: 500; line-height: 1.7; color: var(--slate);
       }
       footer .brand {
-        font-family: "Iowan Old Style", Palatino, Georgia, serif;
-        font-weight: 700; font-size: 15px; color: var(--brown-2);
+        display: block;
+        font-size: 27px; font-weight: 800; letter-spacing: -.025em;
+        color: var(--blue); line-height: 1.15; margin-bottom: 6px;
       }
+      footer .brand i { font-style: normal; color: var(--yellow); }
 
       @keyframes rise {
         from { opacity: 0; transform: translateY(14px); }
@@ -233,39 +294,36 @@
       @media (prefers-reduced-motion: reduce) {
         *, *::before, *::after { animation: none !important; transition: none !important; }
       }
-      @media (max-width: 380px) {
-        .link { padding: 14px 16px; gap: 13px; }
-        .icon { width: 42px; height: 42px; }
-        .pill { font-size: 10.5px; padding: 5px 9px; }
+      @media (max-width: 400px) {
+        main { padding-left: 16px; padding-right: 16px; }
+        .link { padding: 16px; gap: 13px; border-radius: 24px; }
+        .icon, .icon.ig svg { width: 48px; height: 48px; }
+        .text { padding-left: 13px; }
+        .title { font-size: 16.5px; }
+        .link.primary .title { font-size: 18.5px; }
+        .sub { font-size: 13.5px; }
+        .arrow { width: 40px; height: 40px; }
+        .pill { font-size: 10px; padding: 7px 10px; }
       }
     </style>
   </head>
   <body>
-    <div class="glyphs" aria-hidden="true">
-      <span class="g1">Aa</span>
-      <span class="g2">g</span>
-      <span class="g3">&amp;</span>
-      <span class="g4">R</span>
+    <div class="backdrop" aria-hidden="true">
+      <div class="arc arc-tr"></div>
+      <div class="arc arc-bl"></div>
     </div>
 
     <main>
-      <div class="mark" aria-hidden="true">
-        <svg viewBox="0 0 100 100" fill="none">
-          <path d="M50 4c17-2 34 8 41 24 7 17 3 36-8 49C72 90 55 97 39 94 22 91 8 79 4 62 0 45 6 26 19 15 28 7 39 5 50 4Z" fill="#3d2417"/>
-          <path d="M50 4c17-2 34 8 41 24 7 17 3 36-8 49C72 90 55 97 39 94 22 91 8 79 4 62 0 45 6 26 19 15 28 7 39 5 50 4Z" fill="none" stroke="#b06a2c" stroke-width="1.6" stroke-dasharray="3 5" transform="rotate(4 50 50) scale(1.06) translate(-3 -3)"/>
-          <text x="50" y="68" text-anchor="middle" font-family="Iowan Old Style, Palatino, Georgia, serif" font-style="italic" font-weight="700" font-size="52" fill="#f7f0e1">h</text>
-          <circle cx="71" cy="66" r="4" fill="#d98e4a"/>
-        </svg>
-      </div>
+      <div class="mark" aria-hidden="true"><span class="h">h<i>.</i></span></div>
 
       <h1>Hadeco<span class="dot">.</span></h1>
       <p class="tagline">Mornings feeding chickens,<br />nights drawing letters.</p>
 
-      <svg class="squiggle" width="150" height="10" viewBox="0 0 150 10" fill="none" aria-hidden="true">
-        <path d="M3 6c14-5 26 3 40-1s26 3 40-1 26 3 40-1 18 2 24 0" stroke="#b06a2c" stroke-width="2.4" stroke-linecap="round"/>
+      <svg class="squiggle" width="170" height="10" viewBox="0 0 170 10" fill="none" aria-hidden="true">
+        <path d="M3 6c16-5 30 3 46-1s30 3 46-1 30 3 46-1 20 2 26 0" stroke="#ffb800" stroke-width="3" stroke-linecap="round"/>
       </svg>
 
-      <div class="specimen" aria-hidden="true">Aa<i>Bb</i>Gg<i>Rr</i>&amp;</div>
+      <div class="specimen" aria-hidden="true">AaBbGgRr&amp;</div>
 
       <nav aria-label="Hadeco links">
         <a class="link primary" href="https://lynk.id/hadeco" target="_blank" rel="noopener">
@@ -275,7 +333,7 @@
             <span class="sub">Get the font maker tool</span>
           </span>
           <span class="arrow" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 5l7 7-7 7"/></svg>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 5l7 7-7 7"/></svg>
           </span>
         </a>
 
@@ -298,35 +356,49 @@
         </div>
 
         <a class="link" href="https://www.instagram.com/hadecotype" target="_blank" rel="noopener">
-          <span class="icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="5.5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.15" fill="currentColor" stroke="none"/></svg>
+          <span class="icon ig" aria-hidden="true">
+            <svg viewBox="0 0 54 54" fill="none">
+              <defs>
+                <linearGradient id="igGrad" x1="6" y1="48" x2="48" y2="6" gradientUnits="userSpaceOnUse">
+                  <stop offset="0" stop-color="#feda75"/>
+                  <stop offset=".35" stop-color="#fa7e1e"/>
+                  <stop offset=".62" stop-color="#d62976"/>
+                  <stop offset=".85" stop-color="#962fbf"/>
+                  <stop offset="1" stop-color="#4f5bd5"/>
+                </linearGradient>
+              </defs>
+              <rect x="2" y="2" width="50" height="50" rx="15" fill="url(#igGrad)"/>
+              <rect x="14" y="14" width="26" height="26" rx="8" stroke="#fff" stroke-width="3"/>
+              <circle cx="27" cy="27" r="6.4" stroke="#fff" stroke-width="3"/>
+              <circle cx="36.6" cy="17.4" r="2.1" fill="#fff"/>
+            </svg>
           </span>
           <span class="text">
             <span class="title">Instagram</span>
             <span class="sub">@hadecotype</span>
           </span>
           <span class="arrow" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 5l7 7-7 7"/></svg>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 5l7 7-7 7"/></svg>
           </span>
         </a>
 
         <a class="link" href="mailto:hadecotype@gmail.com">
-          <span class="icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="14" rx="3"/><path d="m3.5 7 8.5 6 8.5-6"/></svg>
+          <span class="icon solid-blue" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="14" rx="3"/><path d="m3.5 7 8.5 6 8.5-6"/></svg>
           </span>
           <span class="text">
             <span class="title">Email</span>
             <span class="sub">hadecotype@gmail.com</span>
           </span>
           <span class="arrow" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 5l7 7-7 7"/></svg>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 5l7 7-7 7"/></svg>
           </span>
         </a>
       </nav>
 
       <footer>
         <div class="foot-rule" aria-hidden="true"><span>&amp;</span></div>
-        <p><span class="brand">Hadeco.</span><br />
+        <p><span class="brand">Hadeco<i>.</i></span>
         Fonts for Etsy &amp; Creative Market.<br />
         Building Hadeco Fontype.</p>
       </footer>
